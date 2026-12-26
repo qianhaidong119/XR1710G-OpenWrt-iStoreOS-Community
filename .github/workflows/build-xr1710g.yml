@@ -13,7 +13,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential clang flex bison g++ gawk gcc-multilib g++-multilib gettext git libelf-dev libncurses5-dev libssl-dev python3 python3-distutils rsync subversion swig time xsltproc zlib1g-dev file wget unzip zstd bc cpio kmod cmake ninja-build patch diffstat moreutils help2man
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential clang flex bison g++ gawk gcc-multilib g++-multilib gettext git libelf-dev libncurses-dev libssl-dev python3 python3-setuptools rsync subversion swig time xsltproc zlib1g-dev file wget unzip zstd bc cpio kmod cmake ninja-build patch diffstat moreutils help2man
           df -h /
       - name: Checkout
         uses: actions/checkout@v4
