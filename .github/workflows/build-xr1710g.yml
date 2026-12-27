@@ -22,6 +22,10 @@ jobs:
           cp xr1710g-2.0.seed.config .config
           sed -i 's/^CONFIG_CCACHE=y/# CONFIG_CCACHE is not set/' .config
           make defconfig
+          sed -i '/^CONFIG_PACKAGE_perf=/d' .config
+          echo '# CONFIG_PACKAGE_perf is not set' >> .config
+          grep -E 'CONFIG_PACKAGE_perf|CONFIG_CCACHE|CONFIG_PACKAGE_libzstd' .config
+          df -h /
       - name: Feeds
         run: |
           ./scripts/feeds update -a
